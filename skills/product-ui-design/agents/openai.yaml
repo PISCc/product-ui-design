@@ -1,0 +1,4 @@
+interface:
+  display_name: "产品界面设计与实测"
+  short_description: "从用户问题和真实样例推导布局，设计、改版或评审中文移动端与桌面界面"
+  default_prompt: "用 $product-ui-design 检查这个项目最常用的一条流程，给出能落实的改动并验证效果。"
