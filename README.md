@@ -1,22 +1,40 @@
 # product-ui-design
 
-让 Codex 用真实任务设计和评审 Android、Windows 与 Web 界面。重点关注中文排版、操作反馈和失败后的恢复。
+**面向网页、桌面软件和移动应用的通用 UI/UX 设计 Skill，适用于 Codex。**
 
-[在线体验海岸放映室](https://piscc.github.io/product-ui-design/) · [技能正文](skills/product-ui-design/SKILL.md) · [两种构图的取舍](example/decision.md) · [MIT](LICENSE)
+从一句产品需求、已有代码、设计稿或截图开始。你可以让 Codex 规划操作流程、比较布局、实现界面，或只做评审。它会根据项目已有的组件和设计语言选择方案，按任务检查中文排版、交互状态和跨端适配。
 
-![海岸放映室桌面版，三个场次按胶片画格并排展示](example/desktop.png)
+[技能正文](skills/product-ui-design/SKILL.md) · [设计方法](skills/product-ui-design/references/visual.md) · [平台适配](skills/product-ui-design/references/platforms.md) · [验证工具](skills/product-ui-design/references/testing.md)
 
-## 三十秒试用
+## 可以交给它哪些工作
 
-打开[选场示例](https://piscc.github.io/product-ui-design/)，试选 17:10 的《轮渡的最后一班》。刷新后查看「我的场次」，再换到 20:00，先保留原场，再确认改选。最后取消，刷新检查是否清空。14:30 已售罄，始终不能选择。
+| 任务 | 交付内容 |
+| --- | --- |
+| 规划新产品 | 关键操作流程、布局取舍、异常路径和验收示例 |
+| 设计并实现界面 | 结合项目技术栈的可运行界面，包含与任务相关的加载、空结果、错误与恢复状态 |
+| 改版或局部修复 | 定位问题，保留已有行为与组件，在相同条件下复测 |
+| 还原设计稿 | 对齐字体、间距、素材和控件状态，按相同视口对照截图 |
+| 只做评审 | 按影响排序的问题、可定位的证据、具体改法和复验步骤 |
 
-<p>
-<img width="30%" src="example/initial.png" alt="窄屏下的三部电影和场次">
-<img width="30%" src="example/confirm.png" alt="改选时核对两个场次">
-<img width="30%" src="example/selected.png" alt="改选后上方显示唯一的本机场次">
-</p>
+## 快速使用
 
-数据为虚构样例，选择只留在当前浏览器，不占座、不订票。也可以下载 [docs/index.html](docs/index.html) 在本地打开，文件模式的持久化取决于浏览器设置。
+安装后，在项目对话中输入 `$product-ui-design`，说明使用者、要完成的动作和希望交付的结果。下面的指令可以直接改用。
+
+**网页 · 从零设计**
+
+> $product-ui-design 设计并实现一个响应式作品集网站。访客应能快速判断我做过什么、承担了哪些工作并找到项目链接。比较两种内容结构，选一个实现，用长项目名检查窄屏和桌面布局。
+
+**桌面软件 · 改进现有界面**
+
+> $product-ui-design 改进这个 Windows 文件管理器的搜索结果页。让用户能分清不同目录中的同名文件，保留现有快捷键。验证仅用键盘打开文件、返回列表和恢复选中项的过程。
+
+**移动应用 · 只做评审**
+
+> $product-ui-design 评审这组 Android 表单截图，重点找出大字号、软键盘和保存失败时可能遇到的问题。区分截图能证明的事实和需要真机验证的推测。只给改法与复测步骤，不改代码。
+
+**设计稿 · 还原与适配**
+
+> $product-ui-design 用已有组件还原这份设置页设计稿。先在原始窗口尺寸核对视觉差异，再检查深色模式与长中文标签。单列设计稿未覆盖的状态和处理依据。
 
 ## 安装到 Codex
 
@@ -32,27 +50,14 @@ test ! -e .agents/skills/product-ui-design && cp -R product-ui-design/skills/pro
 
 在 Codex 的新对话中用 `$product-ui-design` 显式调用。参见 [Codex Skills](https://learn.chatgpt.com/docs/build-skills)。
 
-## 用你自己的需求试一次
-
-**新建产品**
-
-> $product-ui-design 为校园电影展做一个中文选场网页，三场电影仅能选一场。展示余量、场地和时间。比较两种布局，用 360 和 1280 像素窗口验证长片名、改选、刷新及存储失败。交付一个可以离线打开的 HTML。
-
-**只做评审**
-
-> $product-ui-design 评审这组移动端截图。找出最容易导致用户误解操作结果的三处，逐条说明截图证据、改法和复验步骤。不要修改代码。
-
-**修复已有产品**
-
-> $product-ui-design 复现中文输入法遮挡提交按钮的问题。保留原组件和提交行为，修复后检查窄屏、大字号和输入失败，说明哪些情况尚未实测。
-
 ## 设计依据与测试
 
 - [10 个产品案例](skills/product-ui-design/references/gallery.md)与[13 个用户问题](skills/product-ui-design/references/field-notes.md)保留一手出处和适用边界，按任务取用。
 - [平台检查](skills/product-ui-design/references/platforms.md)覆盖中文混排、键盘、触控和缩放。[状态与恢复](skills/product-ui-design/references/flows.md)覆盖中断、输入纠正、同步和重复提交。
 - [测量工具](skills/product-ui-design/references/testing.md)可按需运行。正文可独立使用。对比度和 Android XML 脚本只需 Python 3.9+，离线网页检查另需 Python Playwright 和 Chromium。仅对可信页面运行。
 - 仓库根目录运行 `python -B tests/test_tools.py`。需安装 Python Playwright 和配套 Chromium，使用本机 Edge 时设置环境变量 `LAB_BROWSER=msedge`。测试使用合成样本。
-- 示例用桌面浏览器模拟不同视口，未覆盖真机、读屏和真人试用。单次样例不能证明设计质量普遍提升。
+
+检查脚本提供待复核的线索。截图无法单独证明键盘、读屏或后台任务正常运行。可查看[一个完整的设计与验证案例](example/README.md)。
 
 ## License
 
