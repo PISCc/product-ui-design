@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一份内容，三种视觉方向 · Visual Art Direction</title>
+<style>
+*{box-sizing:border-box}
+body,h1,p,figure{margin:0}body{font:16px/1.6 "Microsoft YaHei",sans-serif;color:#222;background:#fff}
+button,a{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0;padding:0}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+header,footer,nav,.bar,.pager{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer{padding:0 4%;font-size:14px}header{min-height:66px}header a{text-decoration:none;font:600 15px monospace}
+nav{gap:26px}nav button{height:46px;color:#666;border-bottom:3px solid transparent}nav [aria-pressed=true]{color:#141414;font-weight:bold;border-color:currentColor}
+footer{padding-block:18px;gap:1em;flex-wrap:wrap}footer a{white-space:nowrap}
+main{position:relative;isolation:isolate;overflow:hidden;min-height:630px;height:calc(100svh - 144px);max-height:960px;--s:clamp(32px,5vw,96px);background:var(--bg);color:var(--ink)}
+.bar,.pager{position:absolute;left:var(--s);right:var(--s);z-index:2}.bar{top:6%}.pager{bottom:5%}
+.brand{font-weight:bold;letter-spacing:.18em;font-size:19px}.brand small{font-size:12px;letter-spacing:.12em;margin-left:12px}
+.page,.count{font:15px "Cascadia Mono",monospace}.count{display:flex;align-items:center;gap:14px}
+.pager button{font-size:27px;width:48px;height:48px;line-height:1}.pager button:hover{color:var(--bg);background:var(--ink)}
+figure,.copy{position:absolute}svg{display:block;width:100%;height:100%;overflow:visible}
+h1{line-height:1.14;font-size:clamp(60px,7.4vw,126px)}
+em{display:block;font:italic clamp(19px,2vw,36px) Georgia,serif}
+.details{font-size:16px;margin-top:32px;max-width:21em;line-height:2;letter-spacing:.055em;text-wrap:pretty}
+.family{letter-spacing:.16em;font-size:14px}.mono{font-family:Consolas,monospace}
+#book{--bg:#f4f0df;--ink:#2f3625;font-family:SimSun,"Songti SC",serif}
+#book .copy{top:49%;left:11%;width:34%;transform:translateY(-50%)}
+#book h1{font-weight:400;letter-spacing:.08em;margin:28px 0 16px}
+#book .details{border-left:1px solid #9f9c76;padding-left:18px}
+#book em{color:#824228}
+#book figure{right:4%;top:2%;height:103%;width:55%;transform:rotate(7deg)}
+#book .page{font-family:Georgia,serif;font-style:italic}
+#book .brand:before{content:"❦";font-size:26px;margin-right:10px}
+#book .brand small{font-family:Georgia,serif}
+#press{--bg:#f5abc7;--ink:#33172c}
+#press .bar{border-bottom:4px solid;padding-bottom:9px;top:4%}
+#press .brand small{font-family:Impact,sans-serif;font-size:20px;letter-spacing:.04em}
+#press h1{font-size:clamp(80px,min(14vw,21vh),240px);font-weight:1000;letter-spacing:-.08em;line-height:1.06;margin-left:-.036em;-webkit-text-stroke:.028em}
+#press em{font:normal clamp(30px,5vw,90px)/1 Impact,"Arial Narrow",sans-serif;letter-spacing:-.035em;text-transform:uppercase}
+#press .copy{left:var(--s);top:48%;transform:translateY(-50%);width:58%}
+#press .details{max-width:23em;font-weight:bold;line-height:1.7;margin-top:22px}
+#press figure{width:58%;height:118%;top:3%;right:-9%;transform:rotate(-20deg);z-index:-1}
+#press .family{font-weight:bold;letter-spacing:0}
+#press .pager{justify-content:flex-start;gap:45px}
+#press .count{background:var(--ink);color:var(--bg)}
+#press button:hover{color:white}
+#scope{--bg:#18232a;--ink:#d6e7e9;--rule:#52626d;font-family:Consolas,"Microsoft YaHei",sans-serif}
+#scope .bar{top:0;height:11%;border-bottom:1px solid var(--rule)}
+#scope .brand:before{content:"✳";color:#ffd675;font-size:24px;margin-right:12px}
+#scope .copy{left:69%;top:28%;width:26%;border-top:1px solid var(--rule);padding-top:24px}
+#scope h1{font-size:clamp(35px,4.2vw,70px);font-weight:500;letter-spacing:.07em}
+#scope em{font:16px/1.6 Consolas,monospace;color:#ffd675;margin-top:10px}
+#scope .details{font-size:15px;letter-spacing:0;padding-top:18px;border-top:1px solid var(--rule)}
+#scope .pager{bottom:5%;justify-content:flex-end;gap:40px}
+#scope .count{color:#ffd675}
+#scope figure{left:var(--s);top:14%;width:59%;height:80%;background-image:linear-gradient(#90bec811 1px,transparent 1px),linear-gradient(90deg,#90bec811 1px,transparent 1px);background-size:32px 32px;border:1px solid var(--rule);overflow:hidden}
+#scope figure:after{content:"✛";position:absolute;left:10px;bottom:5px;color:#ffd675}
+#scope .family{font-size:13px}
+@media(max-width:850px){
+header{flex-wrap:wrap;gap:0;height:auto;padding-top:10px}nav{gap:15px}main{--s:5vw}
+#press .details{max-width:80%}#scope .pager{gap:6px}#scope .count{gap:5px}#scope .family{letter-spacing:0}
+#book .copy{width:43%;left:7%}#book figure{right:0}
+}
+@media(max-width:690px){
+header{justify-content:center;flex-direction:column}header a{font-size:13px}nav{gap:24px}
+main{height: max(690px,calc(100svh - 140px));max-height:830px}
+.bar,#press .bar{top:2%}.brand{font-size:16px}.brand small,#press .brand small{font-size:10px;margin-left:6px}.page{font-size:12px}
+.pager,#scope .pager,#press .pager{bottom:1.6%;justify-content:space-between;gap:0}.family{font-size:12px}.count{font-size:14px;gap:5px}
+#book figure{top:6%;left:6%;width:88%;height:54%;transform:none;overflow:hidden}
+#book .copy,#scope .copy,#press .copy{left:6%;width:88%;top:63%;transform:none}
+#book h1,#scope h1,#press h1{margin:0 0 6px;font-size:39px}
+.details,#press .details,#scope .details{font-size:14px;margin-top:12px;line-height:1.7;max-width:100%;padding-top:0;border:0}
+#book .details{padding-left:12px}
+#scope .bar{height:8%}#scope figure{top:10%;height:48%;width:90%}
+#scope .copy{top:61%;border:0;padding:0}#scope em{margin:0}
+#press figure{width:110%;right:-12%;height:72%;top:-2%;clip-path:inset(0);transform:none}
+#press .bar{background:var(--bg);padding-bottom:5px}
+#press .copy{top:57%;background:var(--bg);width:100%;left:0;padding:12px 6% 0}
+#press h1{font-size:clamp(50px,13vw,78px)}#press em{font-size:28px}
+footer{font-size:13px}
+}
+#scope .details{border-top:0}
+body.sample header,body.sample footer{display:none}
+body.sample main{height:100svh;min-height:630px;max-height:none}
+@media(max-width:690px){
+body.sample main{min-height:690px}
+#book figure{top:7%;left:4%;width:92%;height:53%}
+#book svg{transform:scale(.97)}
+#scope .details{padding-top:0}
+}
+</style>
+<header><a href="https://github.com/PISCc/product-ui-design">↖ visual-art-direction</a><nav aria-label="视觉方向"><button>自然志</button><button>制图室</button><button>丝网海报</button></nav></header>
+<main id="book">
+<div class="bar"><div class="brand">花信<small>FLORA STUDIES</small></div><span class="page"></span></div>
+<figure aria-hidden="true"></figure>
+<div class="copy" aria-live="polite"><h1></h1><em></em><p class="details"></p></div>
+<div class="pager"><span class="family"></span><div class="count"><button aria-label="上一种">←</button><span></span><button aria-label="下一种">→</button></div></div>
+</main>
+<footer><span id="note"></span><a href="https://github.com/PISCc/product-ui-design/tree/main/skills/visual-art-direction">查看视觉 Skill ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const plants=[
+['秋英','Cosmos bipinnatus','菊科 · 秋英属','花瓣像一叠压出细纹的薄纸，边缘留着小小的缺口。风从细叶间穿过，整朵花都在轻轻转动。'],
+['雏菊','Bellis perennis','菊科 · 雏菊属','一道道白色舌状花从金黄的中心向外展开。最外一圈微微垂下，花影便在草地上铺开。'],
+['百日菊','Zinnia elegans','菊科 · 百日菊属','一层盖过一层的花瓣，越靠近花心，越是紧密。深橙和朱红交叠，像刚刚揭开的套色版画。']]
+const modes=['book','scope','press'],notes=['自然志　让花枝沿书页斜向生长，用宋体、斜体学名和大块留白平衡细线。','制图室　将图像变为线稿，左侧保留网格与定位线，右侧单列注释。','丝网海报　放大裁切花冠，用高密度字形与套色剪影形成对角。']
+let i=0,m=0
+const chosen=modes.indexOf(new URLSearchParams(location.search).get('style'))
+if(chosen>=0){m=chosen;document.body.classList.add('sample')}
+function draw(){
+ let seed=809+i,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ const line=m===1, print=m===2, ink=line?'#9faeb3':print?'#33172c':'#41472b',stem=line?'#89b7ac':print?ink:'#555e31'
+ const colors=[['#ae2349','#d44b6a','#ee7588','#f89a9e'],['#cbc4a4','#e0d9be','#f8f7ed','#fff'],['#ab3021','#da451a','#f16822','#ffa036']][i]
+ function flower(x,y,s,a){
+ let k='<g transform="translate('+x+' '+y+') rotate('+a+') scale('+s+' '+s*.9+')">'
+ const n=[8,31,16][i],layers=[1,2,3][i],base=[1,.29,.58][i]
+ for(let l=0;l<layers;l++)for(let j=0;j<n;j++){
+ let h=(1-.20*l)*(.92+.14*rand()),w=h*base*(.94+.12*rand())
+ let p=i===0?'M0 0Q-54 -39 -72 -124Q-93 -202 -65 -206L-49 -201L-35 -218L-22 -211L-3 -227L11 -218L31 -221L42 -206L58 -208Q87 -204 70 -141Q56 -63 0 0Z':'M0 0Q-51 -32 -70 -138C-86 -231 -21 -245 0 -235C54 -236 95 -200 67 -140Q63 -68 0 0Z'
+ let f=line?'#18232a':print?['#e83e18','#ffe685','#a22424'][i]:colors[(j+l)%3+1]
+ k+='<g transform="rotate('+(j*360/n+l*180/n+rand()*4)+') scale('+w+' '+h+')"><path fill="'+f+'" stroke="'+(print?f:line?'#d0ddd2':colors[0])+'" d="'+p+'"/>'
+ let count=print?6:i===1?6:23
+ for(let v=0;v<count;v++){
+ let t=(v/count-.5)*126,r=-(120+rand()*83)
+ k+='<path d="M0 -10 Q'+(t*.9)+' -94 '+t+' '+r+' Q'+(t*.57)+' -107 0 -10" fill="'+(print?ink:line?'#86baa1':colors[0])+'" opacity="'+(line?.34:print?.84:rand()*.32+.12)+'"/>'
+ }
+ k+='</g>'
+ }
+ let radius=i===1?64:47
+ k+='<circle r="'+radius+'" fill="'+(line?'#18232a':ink)+'"/>'
+ for(let j=0;j<350;j++){
+ let b=j*2.39996,r=Math.sqrt(j/350)*radius
+ k+='<circle cx="'+Math.cos(b)*r+'" cy="'+Math.sin(b)*r+'" r="'+(1.2+rand()*2.6)+'" fill="'+(j%4===0?'#d99222':'#ffdb64')+'"/>'
+ }
+ return k+'</g>'
+ }
+ let svg='<svg viewBox="0 0 640 720" xmlns="http://www.w3.org/2000/svg">'
+ if(line)svg+='<g fill="none" stroke="#779399" stroke-dasharray="5 8"><path d="M0 269H640 M297 0V720"/><circle cx="297" cy="269" r="248"/></g>'
+ if(!print){
+ svg+='<g stroke="'+stem+'" fill="none" stroke-width="5"><path d="M345 775 Q410 511 297 269 M367 669Q197 486 106 541 M364 613Q435 411 555 422"/></g>'
+ for(let j=0;j<9;j++){
+ let x=j<5?360:280-(j-5)*34,y=j<5?730-j*45:596-(j-5)*22
+ svg+='<g transform="translate('+x+' '+y+') rotate('+((j%2?1:-1)*(41+rand()*35))+') scale('+(rand()*.44+.58)+')" fill="'+stem+'" stroke="'+stem+'">'
+ svg+='<path d="M0 0Q-7 -88 10 -172Q-2 -105 0 0"/>'
+ for(let a=1;a<9;a++)for(let d of [-1,1]){
+ let x1=(85-6*a)*d
+ svg+='<path d="M0 '+(-a*17)+' q'+x1*.53+' -41 '+x1+' -68 Q'+x1*.3+' '+(-a*17-16)+' 0 '+(-a*17)+'"/>'
+ }
+ svg+='</g>'
+ }
+ svg+=flower(106,535,.43,22)+flower(548,428,.52,37)+flower(297,269,1.09,-14)
+ }else svg+=flower(312,361,1.57,22)
+ return svg+'</svg>'
+}
+function render(){
+ const plant=plants[i];$('main').id=modes[m];$('h1').textContent=plant[0];$('em').textContent=plant[1];$('.family').textContent=plant[2];$('.details').textContent=plant[3];$('.page').textContent='PL. 0'+(i+1);$('.count span').textContent=(i+1)+' / 3';$('figure').innerHTML=draw();$('#note').textContent=notes[m];all('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',j===m))
+}
+all('nav button').forEach((b,j)=>b.onclick=()=>{m=j;render()})
+all('.count button').forEach((b,j)=>b.onclick=()=>{i=(i+(j?1:2))%3;render()})
+render()
+</script></html>

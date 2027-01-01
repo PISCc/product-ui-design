@@ -1,0 +1,4 @@
+interface:
+  display_name: "界面美术指导"
+  short_description: "为网页与软件设计独特的构图、排版、图形与配色，减少模板感"
+  default_prompt: "用 $visual-art-direction 改善这个界面的审美。保留功能，比较不同构图，在实图里检查视觉层次、排版与辨识度。"

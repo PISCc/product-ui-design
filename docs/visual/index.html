@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>界面风格样册 · Visual Art Direction</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#202123;font:15px/1.6 "Microsoft YaHei",system-ui,sans-serif}
+a,button,select{color:inherit;font:inherit}a{text-underline-offset:4px}button,select{cursor:pointer;border:0;background:none}
+button:hover,select:hover,a:hover{color:#864125}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #b85314;outline-offset:3px}h1,h2,p{margin:0}
+header,.tools,.sizes,nav button,.meta,.actions{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:0 3vw;min-height:72px;border-bottom:1px solid #dedede}
+header a{text-decoration:none;font-size:14px}h1{font-size:19px;display:flex;align-items:center;gap:12px}
+h1 i{display:inline-block;width:34px;height:27px;background:repeating-linear-gradient(115deg,#222 0 4px,transparent 4px 7px);clip-path:polygon(0 100%,33% 0,100% 0,67% 100%)}
+h1 span{font:14px Georgia,serif;letter-spacing:1px}
+main{display:grid;grid-template-columns:232px 1fr;padding:0 3vw 30px;gap:3vw;max-width:1920px;margin:auto}
+aside{padding-top:26px}aside>p{color:#646466;font-size:13px;margin-bottom:17px}nav button{width:100%;gap:12px;padding:14px 6px;border-top:1px solid #ddd;text-align:left;font-weight:600}nav button[aria-pressed=true]{background:#222225;color:white}nav button[aria-pressed=true]:after{content:"→"}nav button b{flex:1;font-weight:inherit}nav button span{display:block;font-size:12px;font-weight:400;opacity:.83}
+nav button i{display:flex;width:39px;height:38px;align-items:end;gap:1px}nav i s{flex:1;height:100%;background:var(--c)}nav i s:nth-child(2){height:75%}nav i s:last-child{height:52%}
+.tools{height:66px;font-size:14px}.sizes button{padding:7px 0;border-bottom:2px solid transparent;color:#606265}.sizes [aria-pressed=true]{font-weight:bold;border-color:#111;color:#111}.sizes{gap:20px}
+section{min-width:0}.stage{background:#efefed;display:grid;place-items:center;overflow:hidden;position:relative;height:clamp(480px,calc(100svh - 312px),960px)}
+iframe{position:absolute;border:none;transform-origin:50% 50%;background:white;box-shadow:0 0 0 1px #0001}
+.meta{padding:22px 0;align-items:flex-start}h2{font-size:23px;line-height:1.3;margin-bottom:7px}#desc{color:#454549;max-width:45em;text-wrap:pretty}.actions{flex-shrink:0;align-items:center;font-size:14px}
+#copy{padding:11px 18px;background:#212124;color:white;font-weight:bold}#copy:hover{background:#65381c}
+#prompt{font-size:14px;color:#42424a;user-select:all;background:#f5f5f2;padding:12px 16px;overflow-wrap:anywhere}
+#info{font-size:13px;color:#57575b;margin-top:8px}#mini{display:none}
+@media(max-width:970px){main{grid-template-columns:170px 1fr;gap:18px}nav button i{width:26px}.meta{display:block}.actions{margin-top:12px;justify-content:flex-start}.stage{height:530px}}
+@media(max-width:740px){header{min-height:53px}h1 span,aside p,nav{display:none}#mini{display:block;padding:10px 4px;border:1px solid #b7b7b7;width:100%;font-weight:bold;font-size:16px}main{display:block;padding:0 4vw 20px}aside{padding-top:14px}.tools{height:48px}.stage{height:clamp(410px,64svh,720px)}.meta{padding:15px 0}h2{font-size:20px}header a{font-size:12px}h1{font-size:17px}.sizes{gap:16px}}
+</style>
+<header><h1><i></i>界面风格样册 <span>Visual Art Direction</span></h1><a href="https://github.com/PISCc/product-ui-design">GitHub ↗</a></header>
+<main><aside><p>选一种风格，带回你的项目</p><nav aria-label="视觉风格"></nav><select id="mini" aria-label="切换风格"></select></aside>
+<section><div class="tools"><div class="sizes"><button id="pc">桌面</button><button id="phone">手机</button></div><a id="full" target="_blank" rel="noopener">放大查看 ↗</a></div>
+<div class="stage"><iframe title="样张" src="about:blank"></iframe></div>
+<div class="meta"><div><h2></h2><p id="desc"></p></div><div class="actions"><a id="recipe" target="_blank" rel="noopener">风格配方 ↗</a><button id="copy">复制使用指令</button></div></div>
+<p id="prompt"></p><p id="info" role="status"></p></section></main>
+<script>
+const items=[
+['book','自然志','知识库 · 阅读','f4f0df 824228 d44b6a','给主体留出一整片空间，文字按图版旁注排，借用对象本身的色彩。'],
+['scope','制图室','图形 · 工程工具','18232a 89b7ac ffd675','将对象画布与属性分区。靠精细的轮廓线、基准和数字列建立联系。'],
+['press','丝网海报','文化活动 · 作品集','f5abc7 e83e18 33172c','大幅裁切主题轮廓，用少数平涂色块和密实的标题形成张力。'],
+['swiss','国际主义网格','展览 · 专业网站','e83119 151513 f5f4ef','通过非对称网格、明确的字级和几何关系形成秩序。'],
+['play','趣味拼贴','教育 · 独立品牌','ffbdd2 392169 ff6127','让手绘轮廓和错落的图文承担个性，留一块干净区域承载正文。'],
+['paperdesk','纸上清单','计划 · 日常应用','ffe190 a5ccad bc502e','用少量笔触、字的轻重和行距组织节奏，给日常使用保留安静的工作面。'],
+['mixboard','调音台','多轨编辑 · 监控','272b30 8ed5a5 ff966a','让重复控制沿同一轴线排列，以分组色、列间距和刻度帮助眼睛追踪对象。']
+]
+const $=s=>document.querySelector(s),frame=$('iframe'),stage=$('.stage')
+let mobile=matchMedia('(max-width:740px)').matches,idx=0
+function size(){
+ const w=mobile?390:1100,h=mobile?750:720
+ const scale=Math.min(stage.clientWidth/w,stage.clientHeight/h)
+ frame.width=w;frame.height=h;frame.style.transform='scale('+scale+')'
+ $('#pc').setAttribute('aria-pressed',!mobile);$('#phone').setAttribute('aria-pressed',mobile)
+}
+function show(){
+ let i=items.findIndex(t=>t[0]===location.hash.slice(1));if(i<0)i=0;idx=i
+ const [id,name,field,colors,desc]=items[i]
+ const url=i<3?'plates.html?style='+id:id+'.html'
+ frame.src=url;frame.title=name+'界面样张';$('#full').href=url
+ $('#recipe').href='https://github.com/PISCc/product-ui-design/blob/main/skills/visual-art-direction/styles/'+id+'.md'
+ $('h2').textContent=name;$('#desc').textContent=desc
+ $('#prompt').textContent='$visual-art-direction 使用「'+name+'」预设（'+id+'）调整当前项目。'+desc+'根据项目自身的内容重新取材，保留功能、数据与原有操作。请给出实际界面并用宽窄两种尺寸复查。'
+ $('#info').textContent='将指令粘贴到已安装视觉 Skill 的项目对话。样张演示视觉方向，部分为静态设计。'
+ $('#mini').value=id;document.querySelectorAll('nav button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
+ size()
+}
+items.forEach(([id,name,field,colors])=>{
+ const b=document.createElement('button');b.innerHTML='<i>'+colors.split(' ').map(c=>'<s style="--c:#'+c+'"></s>').join('')+'</i><b>'+name+'<span>'+field+'</span></b>'
+ b.onclick=()=>location.hash=id;$('nav').append(b);$('#mini').add(new Option(name+'  /  '+field,id))
+})
+$('#mini').onchange=e=>location.hash=e.target.value
+$('#phone').onclick=()=>{mobile=true;size()};$('#pc').onclick=()=>{mobile=false;size()}
+$('#copy').onclick=async()=>{const el=$('#prompt')
+try{await navigator.clipboard.writeText(el.innerText);$('#info').textContent='已复制「'+items[idx][1]+'」指令，粘贴到 Codex 即可。'}
+catch{let r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);$('#info').textContent='已选中指令，请按 Ctrl+C 或长按复制。'}}
+new ResizeObserver(size).observe(stage);onhashchange=show;show()
+</script></html>
